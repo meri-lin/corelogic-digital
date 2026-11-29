@@ -77,7 +77,7 @@ export default function PanoViewer() {
     const p = PANOS[active];
     viewer.current?.setPanorama(p.src, {
       position: { yaw: `${p.yaw ?? 0}deg`, pitch: 0 },
-      transition: 1200,
+      transition: true,
     });
   }, [active]);
 
