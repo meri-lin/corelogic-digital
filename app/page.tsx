@@ -4,80 +4,28 @@ import Intro from './Intro';
 import Hero from './Hero';
 import Image from 'next/image';
 import Partners from './Partners';
+import PanoViewer from '@/components/PanoViewer';
 
-/* ---------- Të dhënat: ndrysho këtu projektet ---------- */
-type Project = {
-  slug: string;
-  title: string;
-  place: string;
-  category: 'hotel' | 'restaurant' | 'clinic' | 'real-estate';
-  tourType: 'link' | 'file';
-  tourUrl: string; // link: URL i jashtëm | file: /tours/<slug>/index.html
-  colors: [string, string];
-};
-const PROJECTS: Project[] = [
-  {
-    slug: 'hotel-adriatic',
-    title: 'Hotel Adriatic',
-    place: 'Durrës',
-    category: 'hotel',
-    tourType: 'link',
-    tourUrl: 'https://kuula.co/',
-    colors: ['#5ce1e6', '#1b2f63'],
-  },
-  {
-    slug: 'villa-olive',
-    title: 'Villa Olive',
-    place: 'Sarandë',
-    category: 'real-estate',
-    tourType: 'file',
-    tourUrl: '/tours/villa-olive/index.html',
-    colors: ['#8b7bff', '#10183a'],
-  },
-  {
-    slug: 'bistro-nord',
-    title: 'Bistro Nord',
-    place: 'Tiranë',
-    category: 'restaurant',
-    tourType: 'link',
-    tourUrl: 'https://matterport.com/',
-    colors: ['#ffb86b', '#2a1633'],
-  },
-  {
-    slug: 'klinika-vita',
-    title: 'Klinika Vita',
-    place: 'Tiranë',
-    category: 'clinic',
-    tourType: 'file',
-    tourUrl: '/tours/klinika-vita/index.html',
-    colors: ['#6ef3b0', '#0d2a35'],
-  },
-  {
-    slug: 'hotel-alpin',
-    title: 'Hotel Alpin',
-    place: 'Theth',
-    category: 'hotel',
-    tourType: 'file',
-    tourUrl: '/tours/hotel-alpin/index.html',
-    colors: ['#7fb2ff', '#14224d'],
-  },
-  {
-    slug: 'loft-blloku',
-    title: 'Loft Blloku',
-    place: 'Tiranë',
-    category: 'real-estate',
-    tourType: 'link',
-    tourUrl: 'https://kuula.co/',
-    colors: ['#ff7aa8', '#241338'],
-  },
-];
+/* ---------- Të dhënat: ndrysho projektet te data/projects.ts ---------- */
+import { projects, type Project } from '@/data/projects';
+
 const CATS = [
   { id: 'all', label: 'Të gjitha' },
-  { id: 'hotel', label: 'Hotele' },
-  { id: 'restaurant', label: 'Restorante' },
-  { id: 'clinic', label: 'Klinika' },
+  { id: 'hotel', label: 'Hotele & Resorte' },
   { id: 'real-estate', label: 'Pasuri të paluajtshme' },
+  { id: 'clinic', label: 'Klinika' },
+  { id: 'entertainment', label: 'Argëtim' },
+  { id: 'education', label: 'Arsim' },
 ] as const;
+
+const embed = (p: Project) =>
+  `https://www.youtube-nocookie.com/embed/${p.youtubeId}?autoplay=1&rel=0${
+    p.start ? `&start=${p.start}` : ''
+  }`;
+const watch = (p: Project) =>
+  `https://www.youtube.com/watch?v=${p.youtubeId}${
+    p.start ? `&t=${p.start}s` : ''
+  }`;
 
 /* ---------- Panorama demo (zëvendësoje me foto 360 reale: /public/pano.jpg) ---------- */
 const W = 1600,
@@ -280,7 +228,7 @@ function Contact() {
 export default function Home() {
   const [cat, setCat] = useState<(typeof CATS)[number]['id']>('all');
   const [open, setOpen] = useState<Project | null>(null);
-  const list = PROJECTS.filter((p) => cat === 'all' || p.category === cat);
+  const list = projects.filter((p) => cat === 'all' || p.category === cat);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
     addEventListener('keydown', k);
@@ -334,7 +282,7 @@ export default function Home() {
       </header>
 
       <Hero>
-        <Viewer />
+        <PanoViewer />
       </Hero>
 
       <Partners />
@@ -366,17 +314,24 @@ export default function Home() {
               onClick={() => setOpen(p)}
               className="group overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] text-left transition hover:border-[#5ce1e6]/60"
             >
-              <div
-                className="h-48 transition duration-500 group-hover:scale-[1.03]"
-                style={{
-                  background: `radial-gradient(circle at 30% 30%, ${p.colors[0]}66, transparent 60%), linear-gradient(160deg, ${p.colors[1]}, #05070F)`,
-                }}
-              />
+              <div className="relative h-48 overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={`https://i.ytimg.com/vi/${p.youtubeId}/hqdefault.jpg`}
+                  alt={p.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                />
+                {p.is360 && (
+                  <span className="absolute left-3 top-3 rounded-full bg-[#05070F]/70 px-3 py-1 text-xs text-[#5ce1e6] backdrop-blur">
+                    360°
+                  </span>
+                )}
+              </div>
               <div className="p-5">
                 <h3 className="text-lg font-semibold">{p.title}</h3>
                 <p className="text-sm text-[#E8EEF9]/60">
-                  {p.place} –{' '}
-                  {p.tourType === 'file' ? 'Tur i ngarkuar' : 'Tur me link'}
+                  {p.description ?? (p.is360 ? 'Virtual tour 360°' : 'Video')}
                 </p>
               </div>
             </button>
@@ -452,12 +407,12 @@ export default function Home() {
             <h3 className="font-semibold">{open.title}</h3>
             <div className="flex gap-3">
               <a
-                href={open.tourUrl}
+                href={watch(open)}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded-full border border-white/20 px-4 py-2 text-sm hover:border-white"
               >
-                Hape në skedë të re
+                Hape në YouTube
               </a>
               <button
                 onClick={() => setOpen(null)}
@@ -468,9 +423,9 @@ export default function Home() {
             </div>
           </div>
           <iframe
-            src={open.tourUrl}
+            src={embed(open)}
             title={open.title}
-            allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer"
+            allow="autoplay; fullscreen; encrypted-media; gyroscope; accelerometer; picture-in-picture"
             allowFullScreen
             className="w-full flex-1 rounded-2xl border border-white/10 bg-black"
             onClick={(e) => e.stopPropagation()}
