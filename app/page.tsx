@@ -11,11 +11,9 @@ import { projects, type Project } from '@/data/projects';
 
 const CATS = [
   { id: 'all', label: 'Të gjitha' },
-  { id: 'hotel', label: 'Hotele & Resorte' },
-  { id: 'real-estate', label: 'Pasuri të paluajtshme' },
-  { id: 'clinic', label: 'Klinika' },
-  { id: 'entertainment', label: 'Argëtim' },
-  { id: 'education', label: 'Arsim' },
+  { id: 'production', label: 'Video produksione' },
+  { id: 'video-360', label: 'Video 360 VR' },
+  { id: 'virtual-tour', label: 'Virtual Tours' },
 ] as const;
 
 const embed = (p: Project) =>
@@ -337,6 +335,11 @@ export default function Home() {
             </button>
           ))}
         </div>
+        {list.length === 0 && (
+          <p className="mt-10 text-[#E8EEF9]/60">
+            Turet virtuale do të shtohen këtu së shpejti.
+          </p>
+        )}
       </section>
 
       <section id="process" className="mx-auto max-w-6xl px-6 py-24">
