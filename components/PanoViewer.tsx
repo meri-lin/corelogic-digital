@@ -11,13 +11,13 @@ type Pano = { id: string; label: string; src: string; yaw?: number };
 const PANOS: Pano[] = [
   {
     id: 'frontera-recepsioni',
-    label: 'Frontera SPA – Recepsioni',
+    label: 'Recepsioni',
     src: '/panos/frontera-spa-recepsioni.jpg',
     yaw: 20,
   },
   {
     id: 'spa-kati-4-scrub',
-    label: 'SPA Kati 4 – Scrub',
+    label: 'SPA',
     src: '/panos/spa-kati-4-scrub.jpg',
     yaw: -100,
   },
@@ -101,7 +101,7 @@ export default function PanoViewer() {
         aria-label={`Pamje 360°: ${PANOS[active].label}. Tërhiqe për të parë përreth.`}
       />
 
-      <div className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-[#05070F]/70 px-4 py-1.5 text-sm text-[#E8EEF9]/80 backdrop-blur">
+      <div className="pointer-events-none absolute bottom-14 left-4 max-w-[calc(100%-2rem)] rounded-full bg-[#05070F]/70 px-4 py-1.5 text-xs text-[#E8EEF9]/80 backdrop-blur sm:text-sm">
         {PANOS[active].label} · Tërhiqe për të parë përreth
       </div>
 
