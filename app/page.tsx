@@ -319,7 +319,7 @@ export default function Home() {
           className="text-3xl font-bold sm:text-4xl"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Hapësira që kemi sjellë online
+          Eksploroni projektet tona
         </h2>
         <div className="mt-8 flex flex-wrap gap-2" role="tablist">
           {CATS.map((c) => (
@@ -376,21 +376,21 @@ export default function Home() {
           className="text-3xl font-bold sm:text-4xl"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Nga ideja te turi, në tre hapa
+          Tri hapa nga hapësira te ekrani
         </h2>
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {[
             [
-              'Çajmë hapësirën',
-              'Vijmë në vendin tuaj dhe fotografojmë çdo cep me kamerë 360°.',
+              'Vijmë te ju',
+              'Bisedojmë për hapësirën dhe çfarë dëshironi të shihet. Pastaj fotografojmë çdo cep me kamerë 360°, e me dron kur hapësira e kërkon.',
             ],
             [
-              'Ndërtojmë turin',
-              'Bashkojmë pamjet, shtojmë pika interesi dhe e testojmë në telefon e kompjuter.',
+              'Bashkojmë çdo kënd',
+              'Çdo pamje bashkohet me tjetrën, shtojmë pikat e interesit dhe e testojmë në telefon e kompjuter.',
             ],
             [
-              'E publikojmë',
-              'Merr një link dhe kod embed për faqen, Google Maps dhe rrjetet sociale.',
+              'Turi del online',
+              'Merrni linkun dhe kodin për faqen tuaj,për Google Maps dhe rrjete sociale.',
             ],
           ].map(([t, d], i) => (
             <li key={t} className="rounded-[28px] border border-white/10 p-6">
@@ -412,16 +412,18 @@ export default function Home() {
           className="text-3xl font-bold sm:text-4xl"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Na tregoni për hapësirën tuaj
+          Fillojmë me një bisedë
         </h2>
         <p className="mt-3 mb-8 text-[#E8EEF9]/65">
-          Përgjigjemi brenda 24 orësh me një ofertë të qartë.
+          Na thoni çfarë hapësire keni dhe çfarë dëshironi të shihet. Pak fjalë
+          mjaftojnë. Pjesën tjetër e bisedojmë bashkë.
         </p>
         <Contact />
       </section>
 
       <footer className="border-t border-white/5 px-6 py-8 text-center text-sm text-[#E8EEF9]/50">
-        © 2026 Corelogic Digital
+        <p>© 2026 Corelogic Digital</p>
+        <p className="mt-1">Të gjitha të drejtat e rezervuara.</p>
       </footer>
 
       {open && (

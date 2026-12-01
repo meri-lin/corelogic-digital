@@ -88,8 +88,7 @@ function Warp() {
   );
 }
 
-const HEADLINE =
-  'Lëri klientët të hyjnë në biznesin tënd përpara se të vijnë.'.split(' ');
+const HEADLINE = 'Pamja e parë vendos. Le ta bëjmë të paharrueshme.'.split(' ');
 
 export default function Hero({ children }: { children: ReactNode }) {
   return (
@@ -142,8 +141,8 @@ export default function Hero({ children }: { children: ReactNode }) {
           className="rise mt-6 max-w-xl text-lg text-[#E8EEF9]/70"
           style={{ '--d': '1s' } as CSSProperties}
         >
-          Tur virtual 360° për hotele, restorante, klinika dhe prona. Rezervime
-          më të sigurta, pyetje më pak, besim që nga klikimi i parë.
+          Tur virtual 360° për hotele, resorte, klinika dhe prona, nga
+          fotografia deri te linku i fundit.
         </p>
         <div
           className="rise mt-8 flex flex-wrap gap-4"
@@ -153,13 +152,13 @@ export default function Hero({ children }: { children: ReactNode }) {
             href="#contact"
             className="rounded-full bg-[#5ce1e6] px-8 py-3 font-semibold text-[#05070F] hover:bg-white"
           >
-            Fillo projektin
+            Na shkruani
           </a>
           <a
             href="#projects"
             className="rounded-full border border-white/20 px-8 py-3 hover:border-white"
           >
-            Shiko projektet
+            Punët tona
           </a>
         </div>
         <div className="pop mt-14">{children}</div>

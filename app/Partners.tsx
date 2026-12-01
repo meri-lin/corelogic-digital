@@ -10,7 +10,7 @@ const PARTNERS: { name: string; logo: string }[] = [
   { name: 'Xheko Imperial', logo: '/logo/xheko_imperial.png' },
 ];
 
-const TITLE = 'Të besuar nga biznese dhe institucione';
+const TITLE = 'Bashkëpunimet tona.';
 
 export default function Partners() {
   return (
@@ -47,7 +47,7 @@ export default function Partners() {
       `}</style>
 
       <h2
-        className="px-6 text-center text-xl text-[#E8EEF9]/80 sm:text-2xl"
+        className="px-6 text-center text-sm uppercase tracking-[0.3em] text-[#E8EEF9]/70"
         style={{ fontFamily: 'var(--font-display)' }}
       >
         {TITLE}
