@@ -5,6 +5,7 @@ import Hero from './Hero';
 import Image from 'next/image';
 import Partners from './Partners';
 import PanoViewer from '@/components/PanoViewer';
+import emailjs from '@emailjs/browser';
 
 /* ---------- Të dhënat: ndrysho projektet te data/projects.ts ---------- */
 import { projects, type Project } from '@/data/projects';
@@ -126,29 +127,46 @@ function Contact() {
     'idle'
   );
   const [err, setErr] = useState('');
+
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget)) as Record<
       string,
       string
     >;
+
+    // honeypot: nëse është plotësuar, është bot
+    if (f.website) {
+      setState('ok');
+      return;
+    }
+
     if (!/^\S+@\S+\.\S+$/.test(f.email)) {
       setErr('Shkruaj një email të vlefshëm.');
       return;
     }
+
     setErr('');
     setState('sending');
     try {
-      const r = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(f),
-      });
-      setState(r.ok ? 'ok' : 'error');
-    } catch {
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        {
+          name: f.name,
+          email: f.email,
+          type: f.type,
+          message: f.message,
+        },
+        { publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY! }
+      );
+      setState('ok');
+    } catch (error) {
+      console.error('EmailJS error:', error);
       setState('error');
     }
   }
+
   const field =
     'w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-[#E8EEF9] placeholder:text-[#E8EEF9]/40 focus:border-[#5ce1e6] focus:outline-none';
   if (state === 'ok')
@@ -185,15 +203,26 @@ function Contact() {
       </div>
       <select
         name="type"
-        aria-label="Lloji i biznesit"
+        aria-label="Shërbimi që të intereson"
         className={field}
-        defaultValue="hotel"
+        style={{ colorScheme: 'dark' }}
+        defaultValue={CATS[1].label}
       >
-        <option value="hotel">Hotel</option>
-        <option value="restaurant">Restorant</option>
-        <option value="clinic">Klinikë</option>
-        <option value="real-estate">Pasuri të paluajtshme</option>
-        <option value="other">Tjetër</option>
+        {CATS.filter((c) => c.id !== 'all').map((c) => (
+          <option
+            key={c.id}
+            value={c.label}
+            style={{ backgroundColor: '#0d1a3a', color: '#E8EEF9' }}
+          >
+            {c.label}
+          </option>
+        ))}
+        <option
+          value="Tjetër"
+          style={{ backgroundColor: '#0d1a3a', color: '#E8EEF9' }}
+        >
+          Tjetër
+        </option>
       </select>
       <textarea
         name="message"
