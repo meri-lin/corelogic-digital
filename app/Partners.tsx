@@ -1,16 +1,19 @@
 import Image from 'next/image';
 
 const PARTNERS: { name: string; logo: string }[] = [
-  { name: 'Bashkia Krujë', logo: '/logo/bashkia_kruje.png' },
-  { name: 'Dea Studio', logo: '/logo/dea_studio.png' },
-  { name: 'Elite Dental', logo: '/logo/elite-dental.png' },
-  { name: 'Green Coast', logo: '/logo/Green-coast-logo.png' },
-  { name: 'NGA Group', logo: '/logo/nga_group.png' },
+  { name: 'Bashkia Krujë', logo: '/logo/bashkia_kruje-logo.png' },
+  // { name: 'Dea Studio', logo: '/logo/dea_studio.png' },
+  { name: 'ENT Clinic', logo: '/logo/ent-clinic-logo.png' },
+  { name: 'Green Coast', logo: '/logo/green-coast-logo.png' },
+  { name: 'NGA Group', logo: '/logo/nga_group-logo.png' },
   { name: 'PronaR Al', logo: '/logo/proanar_al.png' },
-  { name: 'Xheko Imperial', logo: '/logo/xheko_imperial.png' },
+  { name: 'Xheko Imperial', logo: '/logo/xheko_imperial-logo.png' },
+  { name: 'Eatech', logo: '/logo/eatech-logo.svg' },
+  { name: 'Bashkia Elbasan', logo: '/logo/bashkia-elb-logo.png' },
+  { name: 'Dinasty Hotel', logo: '/logo/dinasty-hotel-logo.jpeg' },
 ];
 
-const TITLE = 'Bashkëpunimet tona.';
+const TITLE = 'Bashkëpunimet tona';
 
 export default function Partners() {
   return (
@@ -24,13 +27,11 @@ export default function Partners() {
         }
         .partner:hover{animation-play-state:paused}
         .partner img{
-          opacity:.55;
-          filter:brightness(0) invert(1);
-          transition:opacity .3s, filter .3s, transform .3s;
+          opacity:.9;
+          transition:opacity .3s, transform .3s;
         }
         .partner:hover img{
           opacity:1;
-          filter:none;
           transform:scale(1.08);
         }
         @keyframes partner-in{
@@ -57,7 +58,7 @@ export default function Partners() {
         {PARTNERS.map((p, i) => (
           <li
             key={p.name}
-            className="partner flex justify-center"
+            className="partner flex items-center justify-center rounded-2xl bg-white px-6 py-3"
             style={{ ['--d' as string]: `${i * 0.35}s` }}
           >
             <Image
