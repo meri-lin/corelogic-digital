@@ -306,40 +306,54 @@ export default function Home() {
         )}
       </section>
 
-      <section id="process" className="mx-auto max-w-6xl px-6 py-24">
-        <h2
-          className="text-3xl font-bold sm:text-4xl"
-          style={{ fontFamily: 'var(--font-display)' }}
-        >
-          Tri hapa nga ideja te ekrani
-        </h2>
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
-          {[
-            [
-              'Vijmë te ju',
-              'Bisedojmë për idenë dhe çfarë dëshironi të arrini. Pastaj xhirojmë, fotografojmë ose skanojmë hapësirën, me kamerë, dron ose 360°.',
-            ],
-            [
-              'Montojmë e ndërtojmë',
-              'Montojmë videon ose bashkojmë pamjet në një tur, dhe e testojmë në telefon e kompjuter.',
-            ],
-            [
-              'Ua dorëzojmë gati',
-              'Merrni skedarët ose linkun dhe kodin për faqen tuaj, Google Maps dhe rrjetet sociale.',
-            ],
-          ].map(([t, d], i) => (
-            <li key={t} className="rounded-[28px] border border-white/10 p-6">
-              <span
-                className="text-[#5ce1e6]"
-                style={{ fontFamily: 'var(--font-display)' }}
+      <section
+        id="process"
+        className="py-24"
+        style={{
+          backgroundImage: `linear-gradient(to bottom, #05070F 0%, rgba(5,7,15,0.6) 50%, #05070F 100%), url(/bands/restorant.jpg)`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      >
+        <div className="mx-auto max-w-6xl px-6">
+          <h2
+            className="text-3xl font-bold sm:text-4xl"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Tri hapa nga ideja te ekrani
+          </h2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              [
+                'Vijmë te ju',
+                'Bisedojmë për hapësirën dhe çfarë dëshironi të shihet, pastaj vijmë në vendin tuaj me kamerë 360°.',
+              ],
+              [
+                'Nga shkrepja te turi',
+                'Shkrepje 360° në HDR, bashkim i pamjeve (stitching) dhe implementim në një virtual tour të gatshëm.',
+              ],
+              [
+                'Turi del online',
+                'Merrni linkun dhe kodin për faqen tuaj, Google Maps dhe rrjetet sociale.',
+              ],
+            ].map(([t, d], i) => (
+              <li
+                key={t}
+                className="rounded-[28px] border border-white/10 bg-[#05070F]/60 p-6 backdrop-blur-md"
               >
-                {i + 1}
-              </span>
-              <h3 className="mt-3 text-xl font-semibold">{t}</h3>
-              <p className="mt-2 text-[#E8EEF9]/65">{d}</p>
-            </li>
-          ))}
-        </ol>
+                <span
+                  className="text-[#5ce1e6]"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-3 text-xl font-semibold">{t}</h3>
+                <p className="mt-2 text-[#E8EEF9]/75">{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section id="contact" className="mx-auto max-w-3xl px-6 py-24">

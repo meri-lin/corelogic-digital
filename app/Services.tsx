@@ -3,7 +3,7 @@ const BG = '/bands/plazh.jpg'; // foto duhet të jetë te public/bands/
 const SERVICES = [
   {
     title: 'Video reklama dhe promocione',
-    text: 'Nga ideja te montazhi: spote për marka, klinika, hotele, restorante dhe qytete.',
+    text: 'Nga ideja te videoja e gatshme: spote për marka, klinika, hotele, restorante dhe qytete.',
   },
   {
     title: 'Tur virtual 360°',
@@ -21,18 +21,18 @@ const SERVICES = [
     title: 'Foto dhe video profesionale',
     text: 'Fotografi dhe xhirime me aparat për biznese, ambiente dhe produkte.',
   },
-  {
-    title: 'Montazh video',
-    text: 'Montazh profesional i videove tuaja, i gatshëm për çdo platformë.',
-  },
+  // {
+  //   title: 'Montazh video',
+  //   text: 'Montazh profesional i videove tuaja, i gatshëm për çdo platformë.',
+  // },
   {
     title: 'Marketing për biznese',
     text: 'Përmbajtje dhe ide që e bëjnë biznesin tuaj të dukshëm online.',
   },
-  {
-    title: 'Logo dhe identitet vizual',
-    text: 'Logo për biznese të ndryshme, që e dallojnë markën që në shikim të parë.',
-  },
+  // {
+  //   title: 'Logo dhe identitet vizual',
+  //   text: 'Logo për biznese të ndryshme, që e dallojnë markën që në shikim të parë.',
+  // },
 ];
 
 export default function Services() {
@@ -59,7 +59,7 @@ export default function Services() {
           vend.
         </p>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => (
             <li
               key={s.title}
