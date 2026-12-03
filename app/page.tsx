@@ -7,6 +7,7 @@ import Partners from './Partners';
 import PanoViewer from '@/components/PanoViewer';
 import emailjs from '@emailjs/browser';
 import Services from './Services';
+// import PhotoBand from './PhotoBand';
 
 /* ---------- Të dhënat: ndrysho projektet te data/projects.ts ---------- */
 import { projects, type Project } from '@/data/projects';

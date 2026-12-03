@@ -1,3 +1,5 @@
+const BG = '/bands/plazh.jpg'; // foto duhet të jetë te public/bands/
+
 const SERVICES = [
   {
     title: 'Video reklama dhe promocione',
@@ -35,34 +37,46 @@ const SERVICES = [
 
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-6xl px-6 py-24">
-      <h2
-        className="text-3xl font-bold sm:text-4xl"
-        style={{ fontFamily: 'var(--font-display)' }}
-      >
-        Çfarë bëjmë
-      </h2>
-      <p className="mt-3 max-w-2xl text-[#E8EEF9]/65">
-        Gjithçka që i duhet biznesit tuaj për t’u parë mirë online, në një vend.
-      </p>
+    <section
+      id="services"
+      className="py-24"
+      style={{
+        backgroundImage: `linear-gradient(to bottom, #05070F 0%, rgba(5,7,15,0.55) 50%, #05070F 100%), url(${BG})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat',
+      }}
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <h2
+          className="text-3xl font-bold sm:text-4xl"
+          style={{ fontFamily: 'var(--font-display)' }}
+        >
+          Çfarë bëjmë
+        </h2>
+        <p className="mt-3 max-w-2xl text-[#E8EEF9]/75">
+          Gjithçka që i duhet biznesit tuaj për t’u parë mirë online, në një
+          vend.
+        </p>
 
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((s, i) => (
-          <li
-            key={s.title}
-            className="rounded-[28px] border border-white/10 bg-white/[0.03] p-6 transition hover:border-[#5ce1e6]/60"
-          >
-            <span
-              className="text-sm text-[#5ce1e6]"
-              style={{ fontFamily: 'var(--font-display)' }}
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s, i) => (
+            <li
+              key={s.title}
+              className="rounded-[28px] border border-white/10 bg-[#05070F]/60 p-6 backdrop-blur-md transition hover:border-[#5ce1e6]/60"
             >
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
-            <p className="mt-2 text-sm text-[#E8EEF9]/65">{s.text}</p>
-          </li>
-        ))}
-      </ul>
+              <span
+                className="text-sm text-[#5ce1e6]"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
+              <p className="mt-2 text-sm text-[#E8EEF9]/75">{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
