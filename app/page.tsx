@@ -6,9 +6,12 @@ import Image from 'next/image';
 import Partners from './Partners';
 import PanoViewer from '@/components/PanoViewer';
 import emailjs from '@emailjs/browser';
+import Services from './Services';
 
 /* ---------- Të dhënat: ndrysho projektet te data/projects.ts ---------- */
 import { projects, type Project } from '@/data/projects';
+
+const PAGE_SIZE = 9; // sa projekte shfaqen çdo herë
 
 const CATS = [
   { id: 'all', label: 'Të gjitha' },
@@ -160,7 +163,10 @@ function Contact() {
 export default function Home() {
   const [cat, setCat] = useState<(typeof CATS)[number]['id']>('all');
   const [open, setOpen] = useState<Project | null>(null);
+  const [visible, setVisible] = useState(PAGE_SIZE);
+
   const list = projects.filter((p) => cat === 'all' || p.category === cat);
+  const shown = list.slice(0, visible);
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(null);
@@ -194,6 +200,9 @@ export default function Home() {
             />
           </a>
           <nav className="hidden gap-8 text-sm text-[#E8EEF9]/70 md:flex">
+            <a href="#services" className="hover:text-white">
+              Shërbimet
+            </a>
             <a href="#projects" className="hover:text-white">
               Projektet
             </a>
@@ -216,7 +225,7 @@ export default function Home() {
       <Hero>
         <PanoViewer />
       </Hero>
-
+      <Services />
       <Partners />
 
       <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
@@ -232,7 +241,10 @@ export default function Home() {
               key={c.id}
               role="tab"
               aria-selected={cat === c.id}
-              onClick={() => setCat(c.id)}
+              onClick={() => {
+                setCat(c.id);
+                setVisible(PAGE_SIZE);
+              }}
               className={`rounded-full border px-4 py-2 text-sm transition ${
                 cat === c.id
                   ? 'border-[#5ce1e6] bg-[#5ce1e6] text-[#05070F]'
@@ -243,8 +255,9 @@ export default function Home() {
             </button>
           ))}
         </div>
+
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => (
+          {shown.map((p) => (
             <button
               key={p.slug}
               onClick={() => setOpen(p)}
@@ -273,6 +286,18 @@ export default function Home() {
             </button>
           ))}
         </div>
+
+        {list.length > visible && (
+          <div className="mt-10 flex justify-center">
+            <button
+              onClick={() => setVisible((v) => v + PAGE_SIZE)}
+              className="rounded-full border border-[#5ce1e6]/60 px-8 py-3 text-sm text-[#5ce1e6] transition hover:bg-[#5ce1e6] hover:text-[#05070F]"
+            >
+              Shiko më shumë
+            </button>
+          </div>
+        )}
+
         {list.length === 0 && (
           <p className="mt-10 text-[#E8EEF9]/60">
             Këtu nuk ka ende punë. Po i përgatisim.
@@ -285,21 +310,21 @@ export default function Home() {
           className="text-3xl font-bold sm:text-4xl"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Tri hapa nga hapësira te ekrani
+          Tri hapa nga ideja te ekrani
         </h2>
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {[
             [
               'Vijmë te ju',
-              'Bisedojmë për hapësirën dhe çfarë dëshironi të shihet. Pastaj fotografojmë çdo cep me kamerë 360°, e me dron kur hapësira e kërkon.',
+              'Bisedojmë për idenë dhe çfarë dëshironi të arrini. Pastaj xhirojmë, fotografojmë ose skanojmë hapësirën, me kamerë, dron ose 360°.',
             ],
             [
-              'Bashkojmë çdo kënd',
-              'Çdo pamje bashkohet me tjetrën, shtojmë pikat e interesit dhe e testojmë në telefon e kompjuter.',
+              'Montojmë e ndërtojmë',
+              'Montojmë videon ose bashkojmë pamjet në një tur, dhe e testojmë në telefon e kompjuter.',
             ],
             [
-              'Turi del online',
-              'Merrni linkun dhe kodin për faqen tuaj, Google Maps dhe rrjetet sociale.',
+              'Ua dorëzojmë gati',
+              'Merrni skedarët ose linkun dhe kodin për faqen tuaj, Google Maps dhe rrjetet sociale.',
             ],
           ].map(([t, d], i) => (
             <li key={t} className="rounded-[28px] border border-white/10 p-6">
@@ -331,7 +356,15 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-white/5 px-6 py-8 text-center text-sm text-[#E8EEF9]/50">
-        <p>© 2026 Corelogic Digital</p>
+        <p>
+          <a
+            href="tel:+355XXXXXXXXX"
+            className="text-[#E8EEF9]/80 transition hover:text-[#5ce1e6]"
+          >
+            +355672001043
+          </a>
+        </p>
+        <p className="mt-4">© 2026 Corelogic Digital</p>
         <p className="mt-1">Të gjitha të drejtat e rezervuara.</p>
       </footer>
 

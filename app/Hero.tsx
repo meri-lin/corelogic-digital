@@ -141,8 +141,9 @@ export default function Hero({ children }: { children: ReactNode }) {
           className="rise mt-6 max-w-xl text-lg text-[#E8EEF9]/70"
           style={{ '--d': '1s' } as CSSProperties}
         >
-          Tur virtual 360° për hotele, resorte, klinika dhe prona, nga
-          fotografia deri te linku i fundit.
+          Video, foto me dron, tur virtual 360°, montazh, marketing dhe logo për
+          biznese, hotele, klinika dhe qytete. Ne e bëjmë biznesin tuaj të duket
+          më bukur, më i madh dhe më i besueshëm.
         </p>
         <div
           className="rise mt-8 flex flex-wrap gap-4"

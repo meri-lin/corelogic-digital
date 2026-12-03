@@ -1,8 +1,14 @@
 import Image from 'next/image';
 
-const PARTNERS: { name: string; logo: string }[] = [
+type Partner = {
+  name: string;
+  logo: string;
+  tone?: 'light' | 'dark'; // 'dark' për logot e bardha
+};
+
+const PARTNERS: Partner[] = [
   { name: 'Bashkia Krujë', logo: '/logo/bashkia_kruje-logo.png' },
-  // { name: 'Dea Studio', logo: '/logo/dea_studio.png' },
+  { name: 'Dea Studio', logo: '/logo/dea_studio.png', tone: 'dark' },
   { name: 'ENT Clinic', logo: '/logo/ent-clinic-logo.png' },
   { name: 'Green Coast', logo: '/logo/green-coast-logo.png' },
   { name: 'NGA Group', logo: '/logo/nga_group-logo.png' },
@@ -11,6 +17,8 @@ const PARTNERS: { name: string; logo: string }[] = [
   { name: 'Eatech', logo: '/logo/eatech-logo.svg' },
   { name: 'Bashkia Elbasan', logo: '/logo/bashkia-elb-logo.png' },
   { name: 'Dinasty Hotel', logo: '/logo/dinasty-hotel-logo.jpeg' },
+  { name: 'Growpreneur', logo: '/logo/growpreneur_logo.png' },
+  { name: 'Mssc', logo: '/logo/mssc-logo.jpeg' },
 ];
 
 const TITLE = 'Bashkëpunimet tona';
@@ -24,23 +32,16 @@ export default function Partners() {
             partner-in .8s cubic-bezier(.2,.7,.2,1) both,
             partner-float 4s ease-in-out infinite alternate;
           animation-delay: var(--d), calc(var(--d) + .8s);
+          transition: transform .3s;
         }
-        .partner:hover{animation-play-state:paused}
-        .partner img{
-          opacity:.9;
-          transition:opacity .3s, transform .3s;
-        }
-        .partner:hover img{
-          opacity:1;
-          transform:scale(1.08);
-        }
+        .partner:hover{animation-play-state:paused; transform:scale(1.05)}
         @keyframes partner-in{
           from{opacity:0;transform:translateY(24px)}
           to{opacity:1;transform:translateY(0)}
         }
         @keyframes partner-float{
           from{transform:translateY(0)}
-          to{transform:translateY(-10px)}
+          to{transform:translateY(-6px)}
         }
         @media (prefers-reduced-motion:reduce){
           .partner{animation:none}
@@ -54,20 +55,26 @@ export default function Partners() {
         {TITLE}
       </h2>
 
-      <ul className="mx-auto mt-12 flex max-w-5xl flex-wrap items-center justify-center gap-x-14 gap-y-10 px-6">
+      <ul className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 px-6 md:grid-cols-5">
         {PARTNERS.map((p, i) => (
           <li
             key={p.name}
-            className="partner flex items-center justify-center rounded-2xl bg-white px-6 py-3"
-            style={{ ['--d' as string]: `${i * 0.35}s` }}
+            className={`partner flex h-24 items-center justify-center rounded-2xl p-4 ${
+              p.tone === 'dark'
+                ? 'border border-white/10 bg-[#0d1a3a]'
+                : 'bg-white'
+            }`}
+            style={{ ['--d' as string]: `${i * 0.25}s` }}
           >
-            <Image
-              src={p.logo}
-              alt={p.name}
-              width={160}
-              height={56}
-              className="h-12 w-auto"
-            />
+            <div className="relative h-full w-full">
+              <Image
+                src={p.logo}
+                alt={p.name}
+                fill
+                sizes="(max-width: 768px) 45vw, 200px"
+                className="object-contain"
+              />
+            </div>
           </li>
         ))}
       </ul>
