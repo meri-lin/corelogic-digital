@@ -17,7 +17,7 @@ const PARTNERS: Partner[] = [
   { name: 'Eatech', logo: '/logo/eatech-logo.svg' },
   { name: 'Bashkia Elbasan', logo: '/logo/bashkia-elb-logo.png' },
   { name: 'Dinasty Hotel', logo: '/logo/dinasty-hotel-logo.jpeg' },
-  { name: 'Growpreneur', logo: '/logo/growpreneur_logo.png' },
+  { name: 'KU LEUVEN', logo: '/logo/ku_leuven-logo.jpeg' },
   { name: 'Mssc', logo: '/logo/mssc-logo.jpeg' },
 ];
 

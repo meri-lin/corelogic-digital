@@ -7,6 +7,8 @@ import Partners from './Partners';
 import PanoViewer from '@/components/PanoViewer';
 import emailjs from '@emailjs/browser';
 import Services from './Services';
+import SpaceBackground from '@/components/SpaceBackground';
+import CustomCursor from '@/components/CustomCursor';
 // import PhotoBand from './PhotoBand';
 
 /* ---------- Të dhënat: ndrysho projektet te data/projects.ts ---------- */
@@ -177,9 +179,11 @@ export default function Home() {
 
   return (
     <main
-      className="bg-[#05070F] text-[#E8EEF9]"
+      className="isolate bg-[#05070F] text-[#E8EEF9]"
       style={{ fontFamily: 'var(--font-body)' }}
     >
+      <SpaceBackground />
+      <CustomCursor />
       <Intro />
       <style>{`
       a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #5ce1e6;outline-offset:3px}`}</style>
